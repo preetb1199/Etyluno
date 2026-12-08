@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300" role="img" aria-label="Etyluno Metric Hygiene Decomposition Diagram">
+  <defs>
+    <marker id="et-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B6EA5"/>
+    </marker>
+    <marker id="et-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#167C80"/>
+    </marker>
+  </defs>
+  <rect width="980" height="300" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="490" y="34" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="16" font-weight="800" fill="#102440">Etyluno Metric Hygiene: Separating Abstention, Coverage Loss, and Paired C2W Regressions</text>
+
+  <rect x="28" y="76" width="185" height="114" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.8"/>
+  <text x="120" y="102" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#3B6EA5">FIXED POPULATION (N)</text>
+  <text x="120" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="13" font-weight="700" fill="#102440">Baseline vs. Mitigated</text>
+  <text x="120" y="148" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#475569">Baseline rate H_before</text>
+  <text x="120" y="166" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#475569">Paired item-level labels</text>
+
+  <line x1="213" y1="106" x2="256" y2="88" stroke="#3B6EA5" stroke-width="2" marker-end="url(#et-arr)"/>
+  <line x1="213" y1="133" x2="256" y2="133" stroke="#167C80" stroke-width="2" marker-end="url(#et-teal)"/>
+  <line x1="213" y1="160" x2="256" y2="180" stroke="#3B6EA5" stroke-width="2" marker-end="url(#et-arr)"/>
+
+  <!-- Three orthogonal axes -->
+  <rect x="264" y="62" width="335" height="50" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5"/>
+  <text x="431" y="83" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#92400E">1. Selective Coverage vs. Abstention (c = N_ans / N)</text>
+  <text x="431" y="101" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.8" fill="#92400E">Prevents hiding refusal-induced accuracy drops behind low H_ans</text>
+
+  <rect x="264" y="120" width="335" height="50" rx="8" fill="#CCFBF1" stroke="#167C80" stroke-width="1.5"/>
+  <text x="431" y="141" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#115E59">2. Fixed-Population Net Reduction R = 1 &minus; H_pop / H_before</text>
+  <text x="431" y="159" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.8" fill="#115E59">Jointly reports Population Correct Rate + exact Wilson 95% CIs</text>
+
+  <rect x="264" y="178" width="335" height="50" rx="8" fill="#E0E7FF" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="431" y="199" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#1B365D">3. Paired Transition Audit (W2C Fixes vs. C2W Regressions)</text>
+  <text x="431" y="217" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.8" fill="#1B365D">Exact two-sided binomial McNemar test catches hidden regressions</text>
+
+  <line x1="599" y1="145" x2="646" y2="145" stroke="#167C80" stroke-width="2" marker-end="url(#et-teal)"/>
+
+  <rect x="654" y="84" width="298" height="122" rx="10" fill="#FFFFFF" stroke="#167C80" stroke-width="2"/>
+  <text x="803" y="110" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="800" fill="#115E59">VERIFIED EVALUATION REPORT</text>
+  <text x="803" y="134" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" fill="#1E293B">&bull; Answered Rate vs. Population Rate</text>
+  <text x="803" y="154" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" fill="#1E293B">&bull; Population Correctness &amp; Coverage</text>
+  <text x="803" y="174" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" fill="#1E293B">&bull; Exact Wilson 95% CIs &amp; McNemar p</text>
+  <text x="803" y="194" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#475569">etyluno-eval v0.1.0 &middot; Pure Python</text>
+
+  <text x="490" y="276" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#475569">Etyluno Public Evaluation Utility (MIT License) &middot; Core research manuscript in preparation &middot; preet-baxi.com/Etyluno/</text>
+</svg>

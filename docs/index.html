@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etyluno — Reliable Intelligence Beyond Hallucinations (Evaluation Utility v0.1.0)</title>
+  <meta name="description" content="Etyluno research overview and open-source hallucination metric-hygiene toolkit separating abstention, coverage loss, fixed-population hallucination reduction, and paired C2W regressions.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">Etyluno <span>Public Evaluation Utility v0.1.0</span></a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Metric Hygiene</a>
+        <a href="#principles">Core Pillars</a>
+        <a href="#explorer">Interactive Explorer</a>
+        <a href="#reproduce">Quickstart</a>
+        <a href="#citation">Author</a>
+        <a href="https://www.preet-baxi.com/research/">All Research &rarr;</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="pill-row">
+        <span class="pill pill-navy">LLM Factual Reliability &middot; Active Research Program</span>
+        <span class="pill pill-teal">MIT Code &middot; Zero-Dependency Python 3.10+</span>
+        <span class="pill pill-amber">Pre-Publication Release (Evaluation Primitives Only)</span>
+      </div>
+      <h1>Etyluno: Reliable Intelligence Beyond Hallucinations</h1>
+      <p class="subtitle">
+        Investigating factual hallucination mechanisms, belief-state consistency, provenance-grounded verification,
+        and strict metric hygiene for evaluating LLM reliability without conflating abstention with genuine repair.
+      </p>
+      <p class="author-line">
+        <a href="https://www.preet-baxi.com/">Preet Baxi</a> &middot; University of Michigan &middot; December 2026
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/preetb1199/Etyluno">GitHub Repository</a>
+        <a class="btn btn-secondary" href="#explorer">Metric-Hygiene Explorer</a>
+        <a class="btn btn-secondary" href="#reproduce">Python Quickstart ($0.00)</a>
+        <a class="btn btn-secondary" href="https://www.preet-baxi.com/research/">All Research</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="stat-strip">
+    <div class="stat-card">
+      <div class="stat-value">4 Metrics</div>
+      <div class="stat-label">Coverage &middot; Answered Rate<br>Pop Rate &middot; Paired McNemar</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">Exact CIs</div>
+      <div class="stat-label">Wilson Score Intervals &amp;<br>Exact Binomial McNemar Test</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">Zero Deps</div>
+      <div class="stat-label">Pure Python Standard Library<br>(Python 3.10&ndash;3.12 CI)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">Active Paper</div>
+      <div class="stat-label">Core Methods &amp; Benchmarks<br>Held Until Publication</div>
+    </div>
+  </div>
+
+  <main>
+    <section id="overview">
+      <h2>Research Motivation &amp; Pre-Publication Scope</h2>
+      <p>
+        Headline claims of large hallucination reductions in LLM systems frequently conflate distinct statistical
+        quantities: detection AUROC, selective risk after heavy abstention, and true fixed-population factual
+        correctness. An intervention that abstains on half the dataset or silently flips previously correct answers
+        into errors (Correct-to-Wrong, <code>C2W</code> regressions) can appear impressive under answered-only error
+        rates while degrading real-world utility.
+      </p>
+      <p>
+        The <strong>Etyluno</strong> research program studies end-to-end factual reliability, provenance-aware
+        epistemic consistency, and recoverability limits in language models. As an initial open-source companion,
+        <strong><code>etyluno-eval</code></strong> provides audited, zero-dependency metric-hygiene primitives that
+        decompose abstention, coverage, fixed-population net reduction, and paired transition significance.
+      </p>
+      <div class="callout callout-warn">
+        <strong>Pre-Publication Notice:</strong> Core Etyluno intervention architectures, theoretical proofs, and
+        multi-model empirical benchmarks are currently in active manuscript preparation and are intentionally withheld
+        from this public repository until formal publication. This release scopes strictly to the open
+        <code>etyluno-eval</code> evaluation and statistical-hygiene toolkit.
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>Metric-Hygiene Decomposition</h2>
+      <div class="figure-card">
+        <img src="figures/etyluno_metric_hygiene.svg" alt="Etyluno metric hygiene decomposition separating abstention, fixed-population reduction, and paired C2W audits">
+        <div class="figure-caption">
+          <strong>Figure 1 &mdash; Etyluno Metric-Hygiene Framework.</strong> Jointly audits selective coverage,
+          fixed-population hallucination reduction <em>R</em> = 1 &minus; <em>H</em><sub>pop</sub>/<em>H</em><sub>before</sub>,
+          population correctness, exact Wilson 95% confidence intervals, and paired <code>W2C</code> vs.
+          <code>C2W</code> exact binomial McNemar significance.
+        </div>
+        <div class="figure-links">
+          <a href="figures/etyluno_metric_hygiene.svg">SVG</a>
+          <a href="https://github.com/preetb1199/Etyluno/blob/main/src/etyluno_eval/metrics.py">Source Code &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles">
+      <h2>Core Evaluation Principles</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">Coverage Accountability</div>
+          <h3>Abstention Is Not Repair</h3>
+          <p>
+            Every evaluation report pairs answered-only hallucination rate with explicit coverage
+            (<code>n_answered / n_total</code>) and overall population correctness so refusal-driven gains cannot
+            masquerade as factual correction.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Paired Audits</div>
+          <h3>Expose Hidden C2W Regressions</h3>
+          <p>
+            Aggregate accuracy hides churn. Exact paired McNemar testing tracks Wrong-to-Correct
+            (<code>W2C</code>) fixes against Correct-to-Wrong (<code>C2W</code>) regressions and reports exact
+            two-sided binomial p-values.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Uncertainty Rigor</div>
+          <h3>Finite-Sample Confidence Bounds</h3>
+          <p>
+            Exact Wilson score intervals quantify finite-sample uncertainty on both answered-only and
+            fixed-population rates without relying on normal-approximation edge breakdowns near 0% or 100%.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="explorer">
+      <h2>Interactive Metric-Hygiene &amp; Abstention Explorer</h2>
+      <div class="formula-box">
+        R<sub>pop</sub> = 1 &minus; H<sub>pop</sub> / H<sub>before</sub>,
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        Correct<sub>pop</sub> = (1 &minus; a) &middot; (1 &minus; H<sub>ans</sub>)
+      </div>
+      <p>
+        See how abstention rate <em>a</em> can make answered-only hallucination rate look low even when true
+        fixed-population correctness drops sharply below a 20% baseline hallucination rate (80% baseline correctness):
+      </p>
+      <div class="calc-card">
+        <label for="absSlider"><strong>Abstention Rate (a):</strong> <span id="absVal">25%</span> (Coverage = <span id="covVal">75%</span>)</label>
+        <input id="absSlider" type="range" min="0" max="80" step="5" value="25">
+        <label for="hansSlider"><strong>Hallucination Rate Among Answered Items (H<sub>ans</sub>):</strong> <span id="hansVal">6%</span></label>
+        <input id="hansSlider" type="range" min="0" max="30" step="1" value="6">
+        <div class="calc-grid">
+          <div class="calc-metric"><small>Pop. Hallucination H<sub>pop</sub></small><strong id="hpopVal">4.5%</strong></div>
+          <div class="calc-metric"><small>Net Reduction R<sub>pop</sub> (vs. 20%)</small><strong id="rpopVal">77.5%</strong></div>
+          <div class="calc-metric"><small>Pop. Correctness (vs. 80% Base)</small><strong id="corrVal">70.5%</strong></div>
+          <div class="calc-metric"><small>Net Correctness Change</small><strong id="deltaVal">&minus;9.5 pp</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reproduce">
+      <h2>Quick Start ($0.00 Offline)</h2>
+<pre>git clone https://github.com/preetb1199/Etyluno.git
+cd Etyluno
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e ".[dev]"
+
+ruff check src tests
+pytest -q</pre>
+    </section>
+
+    <section id="citation">
+      <h2>Author &amp; Links</h2>
+      <p>
+        <strong>Preet Baxi</strong> &middot;
+        <a href="https://www.preet-baxi.com/">Personal Website</a> &middot;
+        <a href="https://www.preet-baxi.com/research/">Research Directory</a> &middot;
+        <a href="https://github.com/preetb1199/Etyluno">GitHub</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Etyluno Public Evaluation Utility v0.1.0 &middot; MIT License &middot;
+    <a href="https://github.com/preetb1199/Etyluno">GitHub</a> &middot;
+    <a href="https://www.preet-baxi.com/">preet-baxi.com</a>
+  </footer>
+
+  <script>
+    (function () {
+      const absEl = document.getElementById('absSlider');
+      const hansEl = document.getElementById('hansSlider');
+      const hBase = 0.20, corrBase = 0.80;
+      function update() {
+        const a = parseFloat(absEl.value) / 100;
+        const cov = 1 - a;
+        const hAns = parseFloat(hansEl.value) / 100;
+        const hPop = cov * hAns;
+        const rPop = (1 - hPop / hBase) * 100;
+        const corrPop = cov * (1 - hAns);
+        const deltaPp = (corrPop - corrBase) * 100;
+        document.getElementById('absVal').textContent = Math.round(a * 100) + '%';
+        document.getElementById('covVal').textContent = Math.round(cov * 100) + '%';
+        document.getElementById('hansVal').textContent = Math.round(hAns * 100) + '%';
+        document.getElementById('hpopVal').textContent = (hPop * 100).toFixed(1) + '%';
+        document.getElementById('rpopVal').textContent = rPop.toFixed(1) + '%';
+        document.getElementById('corrVal').textContent = (corrPop * 100).toFixed(1) + '%';
+        document.getElementById('deltaVal').textContent = (deltaPp >= 0 ? '+' : '\u2212') + Math.abs(deltaPp).toFixed(1) + ' pp';
+      }
+      absEl.addEventListener('input', update);
+      hansEl.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>
