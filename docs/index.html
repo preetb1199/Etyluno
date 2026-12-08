@@ -4,21 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Etyluno — Reliable Intelligence Beyond Hallucinations (Evaluation Utility v0.1.0)</title>
-  <meta name="description" content="Etyluno research overview and open-source hallucination metric-hygiene toolkit separating abstention, coverage loss, fixed-population hallucination reduction, and paired C2W regressions.">
+  <meta name="description" content="Etyluno research overview and open-source hallucination metric-hygiene toolkit separating abstention, coverage loss, fixed-population reduction, Wilson CIs, and exact paired McNemar audits.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="site-global-nav" aria-label="Site navigation">
+    <div class="site-global-inner">
+      <a class="site-global-brand" href="https://www.preet-baxi.com/">Preet Baxi</a>
+      <nav class="site-global-links">
+        <a href="https://www.preet-baxi.com/">Home</a>
+        <a href="https://www.preet-baxi.com/research/" aria-current="page">Research</a>
+        <a href="https://www.preet-baxi.com/publications.html">Publications</a>
+        <a href="https://www.preet-baxi.com/#about">About</a>
+        <a href="https://www.preet-baxi.com/#contact">Contact</a>
+      </nav>
+      <a class="site-global-cv" href="https://www.preet-baxi.com/assets/Preet_Baxi_CV.pdf" target="_blank" rel="noopener noreferrer">CV &#8599;</a>
+    </div>
+  </header>
   <nav class="top-nav">
     <div class="nav-inner">
       <a class="brand" href="#">Etyluno <span>Public Evaluation Utility v0.1.0</span></a>
       <div class="nav-links">
         <a href="#overview">Overview</a>
-        <a href="#architecture">Metric Hygiene</a>
-        <a href="#principles">Core Pillars</a>
-        <a href="#explorer">Interactive Explorer</a>
-        <a href="#reproduce">Quickstart</a>
-        <a href="#citation">Author</a>
-        <a href="https://www.preet-baxi.com/research/">All Research &rarr;</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#findings">Core Pillars</a>
+        <a href="#figures">Figures</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#reproduce">Reproduce</a>
+        <a href="#author">Author</a>
       </div>
     </div>
   </nav>
@@ -33,16 +47,16 @@
       <h1>Etyluno: Reliable Intelligence Beyond Hallucinations</h1>
       <p class="subtitle">
         Investigating factual hallucination mechanisms, belief-state consistency, provenance-grounded verification,
-        and strict metric hygiene for evaluating LLM reliability without conflating abstention with genuine repair.
+        and strict metric hygiene separating selective abstention from genuine factual repair.
       </p>
       <p class="author-line">
         <a href="https://www.preet-baxi.com/">Preet Baxi</a> &middot; University of Michigan &middot; December 2026
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/preetb1199/Etyluno">GitHub Repository</a>
-        <a class="btn btn-secondary" href="#explorer">Metric-Hygiene Explorer</a>
-        <a class="btn btn-secondary" href="#reproduce">Python Quickstart ($0.00)</a>
-        <a class="btn btn-secondary" href="https://www.preet-baxi.com/research/">All Research</a>
+        <a class="btn btn-secondary" href="ETYLUNO_RESEARCH_OVERVIEW.pdf">1-Page Overview (PDF)</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/Etyluno/blob/main/docs/MATHEMATICS.md">Mathematical Foundations</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/Etyluno/blob/main/docs/ARCHITECTURE.md">Architecture</a>
       </div>
     </div>
   </header>
@@ -54,15 +68,19 @@
     </div>
     <div class="stat-card">
       <div class="stat-value">Exact CIs</div>
-      <div class="stat-label">Wilson Score Intervals &amp;<br>Exact Binomial McNemar Test</div>
+      <div class="stat-label">Wilson Score Bounds<br>(Exact 0% / 100% Edges)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">W2C vs C2W</div>
+      <div class="stat-label">Exact Two-Sided Binomial<br>McNemar Churn Audit</div>
     </div>
     <div class="stat-card">
       <div class="stat-value">Zero Deps</div>
-      <div class="stat-label">Pure Python Standard Library<br>(Python 3.10&ndash;3.12 CI)</div>
+      <div class="stat-label">Pure Python Stdlib<br>(Python 3.10&ndash;3.12 CI)</div>
     </div>
     <div class="stat-card">
       <div class="stat-value">Active Paper</div>
-      <div class="stat-label">Core Methods &amp; Benchmarks<br>Held Until Publication</div>
+      <div class="stat-label">Core Methods &amp; Proofs<br>Held Until Publication</div>
     </div>
   </div>
 
@@ -70,76 +88,119 @@
     <section id="overview">
       <h2>Research Motivation &amp; Pre-Publication Scope</h2>
       <p>
-        Headline claims of large hallucination reductions in LLM systems frequently conflate distinct statistical
-        quantities: detection AUROC, selective risk after heavy abstention, and true fixed-population factual
-        correctness. An intervention that abstains on half the dataset or silently flips previously correct answers
-        into errors (Correct-to-Wrong, <code>C2W</code> regressions) can appear impressive under answered-only error
-        rates while degrading real-world utility.
+        Headline hallucination-reduction metrics routinely conflate detection AUROC, selective risk after heavy
+        abstention, and true fixed-population factual correctness. An intervention that refuses half the dataset or
+        silently flips previously correct answers into errors (<code>C2W</code> regressions) can appear strong under
+        answered-only error rates while degrading real-world utility.
       </p>
       <p>
-        The <strong>Etyluno</strong> research program studies end-to-end factual reliability, provenance-aware
-        epistemic consistency, and recoverability limits in language models. As an initial open-source companion,
-        <strong><code>etyluno-eval</code></strong> provides audited, zero-dependency metric-hygiene primitives that
-        decompose abstention, coverage, fixed-population net reduction, and paired transition significance.
+        <strong>Etyluno</strong> investigates end-to-end factual reliability, belief-state integrity, and recoverability
+        limits in language models. As an initial open-source release, <strong><code>etyluno-eval</code></strong>
+        provides zero-dependency statistical-hygiene primitives separating abstention, fixed-population reduction,
+        Wilson confidence bounds, and paired McNemar significance.
       </p>
       <div class="callout callout-warn">
         <strong>Pre-Publication Notice:</strong> Core Etyluno intervention architectures, theoretical proofs, and
         multi-model empirical benchmarks are currently in active manuscript preparation and are intentionally withheld
-        from this public repository until formal publication. This release scopes strictly to the open
-        <code>etyluno-eval</code> evaluation and statistical-hygiene toolkit.
+        from this public repository until formal publication.
       </div>
     </section>
 
     <section id="architecture">
-      <h2>Metric-Hygiene Decomposition</h2>
+      <h2>Architecture &amp; Metric-Hygiene Pipeline</h2>
       <div class="figure-card">
-        <img src="figures/etyluno_metric_hygiene.svg" alt="Etyluno metric hygiene decomposition separating abstention, fixed-population reduction, and paired C2W audits">
+        <img src="figures/fig01_architecture_pipeline.png" alt="Etyluno v0.1.0 metric-hygiene evaluation architecture">
         <div class="figure-caption">
-          <strong>Figure 1 &mdash; Etyluno Metric-Hygiene Framework.</strong> Jointly audits selective coverage,
-          fixed-population hallucination reduction <em>R</em> = 1 &minus; <em>H</em><sub>pop</sub>/<em>H</em><sub>before</sub>,
-          population correctness, exact Wilson 95% confidence intervals, and paired <code>W2C</code> vs.
-          <code>C2W</code> exact binomial McNemar significance.
+          <strong>Figure 1 &mdash; Etyluno (<code>etyluno-eval</code> v0.1.0) Architecture.</strong> Jointly tracks
+          selective coverage, fixed-population hallucination reduction, paired <code>W2C</code> vs. <code>C2W</code>
+          exact binomial McNemar tests, and finite-sample Wilson score intervals.
         </div>
         <div class="figure-links">
-          <a href="figures/etyluno_metric_hygiene.svg">SVG</a>
-          <a href="https://github.com/preetb1199/Etyluno/blob/main/src/etyluno_eval/metrics.py">Source Code &rarr;</a>
+          <a href="figures/fig01_architecture_pipeline.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig01_architecture_pipeline.svg">SVG</a>
+          <a href="figures/pdf/fig01_architecture_pipeline.pdf">PDF</a>
+          <a href="https://github.com/preetb1199/Etyluno/blob/main/docs/ARCHITECTURE.md">Architecture Docs &rarr;</a>
         </div>
       </div>
     </section>
 
-    <section id="principles">
-      <h2>Core Evaluation Principles</h2>
+    <section id="findings">
+      <h2>Core Evaluation Pillars</h2>
       <div class="grid-3">
         <div class="card">
           <div class="card-tag">Coverage Accountability</div>
           <h3>Abstention Is Not Repair</h3>
           <p>
-            Every evaluation report pairs answered-only hallucination rate with explicit coverage
-            (<code>n_answered / n_total</code>) and overall population correctness so refusal-driven gains cannot
-            masquerade as factual correction.
+            Pairs answered-only error with explicit coverage (<code>n_answered / n_total</code>) and overall
+            fixed-population correctness so refusal-induced drops cannot masquerade as factual correction.
           </p>
         </div>
         <div class="card">
-          <div class="card-tag">Paired Audits</div>
-          <h3>Expose Hidden C2W Regressions</h3>
+          <div class="card-tag warn">Paired Transition Audits</div>
+          <h3>Expose Hidden C2W Churn</h3>
           <p>
-            Aggregate accuracy hides churn. Exact paired McNemar testing tracks Wrong-to-Correct
-            (<code>W2C</code>) fixes against Correct-to-Wrong (<code>C2W</code>) regressions and reports exact
-            two-sided binomial p-values.
+            Identical aggregate accuracy gains can hide heavy Correct-to-Wrong churn. Exact two-sided binomial
+            McNemar testing directly quantifies net repair significance and <code>C2W / W2C</code> ratios.
           </p>
         </div>
         <div class="card">
-          <div class="card-tag">Uncertainty Rigor</div>
-          <h3>Finite-Sample Confidence Bounds</h3>
+          <div class="card-tag">Finite-Sample Bounds</div>
+          <h3>Eliminate Wald CI Collapse</h3>
           <p>
-            Exact Wilson score intervals quantify finite-sample uncertainty on both answered-only and
-            fixed-population rates without relying on normal-approximation edge breakdowns near 0% or 100%.
+            Near low hallucination rates (<code>1%&ndash;10%</code>), naive Wald intervals suffer severe under-coverage;
+            <code>wilson_ci()</code> preserves well-calibrated finite-sample coverage down to exact 0%.
           </p>
         </div>
       </div>
     </section>
 
-    <section id="explorer">
+    <section id="figures">
+      <h2>Analytical Metric-Hygiene Figures (Deterministically Regenerated)</h2>
+
+      <div class="figure-card">
+        <img src="figures/fig02_abstention_illusion_frontier.png" alt="Figure 2: Abstention illusion frontier vs population correctness" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 2 &mdash; Abstention Illusion Frontier.</strong>
+          Left: apparent population hallucination reduction <em>R</em> climbs steeply with abstention rate <em>a</em>.
+          Right: true fixed-population correctness simultaneously falls below the 80% baseline.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig02_abstention_illusion_frontier.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig02_abstention_illusion_frontier.svg">SVG</a>
+          <a href="figures/pdf/fig02_abstention_illusion_frontier.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/fig03_mcnemar_c2w_regression_map.png" alt="Figure 3: Exact paired McNemar significance map and C2W churn sensitivity" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 3 &mdash; Exact Paired McNemar Map &amp; C2W Churn Sensitivity.</strong>
+          Left: &minus;log<sub>10</sub>(p) significance surface over (W2C, C2W) transitions (red contour: p = 0.05).
+          Right: holding net gain fixed at +10 items, rising C2W churn rapidly destroys statistical significance.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig03_mcnemar_c2w_regression_map.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig03_mcnemar_c2w_regression_map.svg">SVG</a>
+          <a href="figures/pdf/fig03_mcnemar_c2w_regression_map.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/fig04_wilson_vs_wald_coverage.png" alt="Figure 4: Exact binomial coverage of Wilson CI vs naive Wald CI" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 4 &mdash; Exact Binomial 95% Coverage: Wilson vs. Naive Wald Intervals.</strong>
+          Across low hallucination rates (1%&ndash;25%) at n = 50 and n = 150, naive Wald intervals collapse well below
+          95% while <code>etyluno_eval.wilson_ci</code> preserves nominal coverage.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig04_wilson_vs_wald_coverage.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig04_wilson_vs_wald_coverage.svg">SVG</a>
+          <a href="figures/pdf/fig04_wilson_vs_wald_coverage.pdf">PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology">
       <h2>Interactive Metric-Hygiene &amp; Abstention Explorer</h2>
       <div class="formula-box">
         R<sub>pop</sub> = 1 &minus; H<sub>pop</sub> / H<sub>before</sub>,
@@ -147,8 +208,8 @@
         Correct<sub>pop</sub> = (1 &minus; a) &middot; (1 &minus; H<sub>ans</sub>)
       </div>
       <p>
-        See how abstention rate <em>a</em> can make answered-only hallucination rate look low even when true
-        fixed-population correctness drops sharply below a 20% baseline hallucination rate (80% baseline correctness):
+        Explore how abstention rate <em>a</em> affects apparent reduction vs. fixed-population correctness against a
+        20% baseline hallucination rate (80% baseline correctness):
       </p>
       <div class="calc-card">
         <label for="absSlider"><strong>Abstention Rate (a):</strong> <span id="absVal">25%</span> (Coverage = <span id="covVal">75%</span>)</label>
@@ -164,24 +225,49 @@
       </div>
     </section>
 
+    <section id="limitations">
+      <h2>Pre-Publication Scope Disclosures</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Scope Area</th><th>Disclosure</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Evaluation Primitives Only</strong></td><td>This release provides pure statistical metric-hygiene utilities (<code>etyluno-eval</code>) and analytical visualizations; zero unpublished intervention code or manuscript data are included.</td></tr>
+            <tr><td><strong>Full Release Timeline</strong></td><td>Full intervention code, formal proofs, and multi-model benchmark artifacts will be released publicly upon manuscript publication.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="reproduce">
-      <h2>Quick Start ($0.00 Offline)</h2>
+      <h2>Reproducibility &amp; Offline Quick Start</h2>
 <pre>git clone https://github.com/preetb1199/Etyluno.git
 cd Etyluno
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -e ".[dev]"
 
 ruff check src tests
-pytest -q</pre>
+pytest -q                                     # Pure-Python metric-hygiene tests ($0.00)
+python3 scripts/regenerate_public_figures.py  # Regenerate all 4 analytical figures</pre>
     </section>
 
-    <section id="citation">
-      <h2>Author &amp; Links</h2>
+    <section id="author">
+      <h2>Citation &amp; Author</h2>
+<pre>@software{baxi2026etyluno,
+  author  = {Baxi, Preet},
+  title   = {Etyluno (etyluno-eval): Hallucination Evaluation and Metric-Hygiene Primitives},
+  year    = {2026},
+  version = {0.1.0},
+  url     = {https://github.com/preetb1199/Etyluno},
+  note    = {Public evaluation utility (core research manuscript in preparation)}
+}</pre>
       <p>
         <strong>Preet Baxi</strong> &middot;
         <a href="https://www.preet-baxi.com/">Personal Website</a> &middot;
-        <a href="https://www.preet-baxi.com/research/">Research Directory</a> &middot;
-        <a href="https://github.com/preetb1199/Etyluno">GitHub</a>
+        <a href="https://www.preet-baxi.com/research/">All Research</a> &middot;
+        <a href="https://github.com/preetb1199/Etyluno">GitHub</a> &middot;
+        <a href="ETYLUNO_RESEARCH_OVERVIEW.pdf">1-Page Overview (PDF)</a>
       </p>
     </section>
   </main>
@@ -211,7 +297,7 @@ pytest -q</pre>
         document.getElementById('hpopVal').textContent = (hPop * 100).toFixed(1) + '%';
         document.getElementById('rpopVal').textContent = rPop.toFixed(1) + '%';
         document.getElementById('corrVal').textContent = (corrPop * 100).toFixed(1) + '%';
-        document.getElementById('deltaVal').textContent = (deltaPp >= 0 ? '+' : '\u2212') + Math.abs(deltaPp).toFixed(1) + ' pp';
+        document.getElementById('deltaVal').textContent = (deltaPp >= 0 ? '+' : '−') + Math.abs(deltaPp).toFixed(1) + ' pp';
       }
       absEl.addEventListener('input', update);
       hansEl.addEventListener('input', update);

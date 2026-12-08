@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use etyluno-eval in your evaluation pipeline, please cite this utility."
+title: "Etyluno (etyluno-eval): Hallucination Evaluation and Metric-Hygiene Primitives"
+version: "0.1.0"
+type: software
+authors:
+  - family-names: Baxi
+    given-names: Preet
+    affiliation: "University of Michigan"
+url: "https://www.preet-baxi.com/Etyluno/"
+repository-code: "https://github.com/preetb1199/Etyluno"
+license: MIT
