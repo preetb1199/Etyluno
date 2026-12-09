@@ -7,11 +7,13 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
 import numpy as np
+from matplotlib.patches import FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_PNG = ROOT / "docs" / "figures"
@@ -47,7 +49,9 @@ def save_all(fig: plt.Figure, stem: str) -> None:
 
 def fig01_architecture_pipeline() -> None:
     fig, ax = plt.subplots(figsize=(13.2, 5.2))
-    ax.set_xlim(0, 13.2); ax.set_ylim(0, 5.2); ax.axis("off")
+    ax.set_xlim(0, 13.2)
+    ax.set_ylim(0, 5.2)
+    ax.axis("off")
 
     ax.text(0.25, 4.88, "Etyluno (etyluno-eval v0.1.0) — Hallucination Evaluation & Metric-Hygiene Architecture",
             fontsize=13.0, fontweight="bold", color=NAVY_DARK)
@@ -73,8 +77,12 @@ def fig01_architecture_pipeline() -> None:
         ax.text(x + 0.12, y + h - 0.54, body, fontsize=8.0, color="#1E293B", va="top", linespacing=1.35)
 
     for x0, x1 in [(2.56, 2.79), (5.26, 5.49), (7.86, 8.09), (10.56, 10.79)]:
-        ax.annotate("", xy=(x1, 3.20), xytext=(x0, 3.20),
-                    arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=1.8, mutation_scale=13))
+        ax.annotate(
+            "",
+            xy=(x1, 3.20),
+            xytext=(x0, 3.20),
+            arrowprops={"arrowstyle": "-|>", "color": NAVY, "lw": 1.8, "mutation_scale": 13},
+        )
 
     ax.add_patch(FancyBboxPatch((0.25, 0.26), 12.70, 1.50, boxstyle="round,pad=0.06,rounding_size=0.10",
                                 facecolor=LIGHT, edgecolor=BORDER, linewidth=1.2))
